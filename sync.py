@@ -2,6 +2,7 @@ import json
 import re
 import sys
 from copy import deepcopy
+from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -137,7 +138,24 @@ def apply_pro_pricing(name, cost):
                     cache["write"][ttl] = scaled(price)
 
 
-def generate(previous, catalog, markdown, provider):
+def ultrafast_factor(name, factor, markdown, now):
+    if name not in ("gpt-6.2-astra", "gpt-6.2-sol") or factor != 3:
+        return factor
+    if now < datetime(2027, 3, 1, 8, tzinfo=timezone.utc):
+        return factor
+    notice = ("Promotional Ultrafast pricing for GPT-6.2 Astra and Sol ends February 28, 2027 "
+              "(Pacific time). Starting March 1, Ultrafast costs 6× the Standard rate for these models.")
+    remaining = " ".join(markdown.split()).replace(notice, "")
+    if re.search(r"(?i)ultrafast.{0,200}(?:promot|extend|through|until|202[7-9])|"
+                 r"(?:promot|extend|through|until|202[7-9]).{0,200}ultrafast", remaining):
+        print(f"::warning::Review updated Ultrafast notice for {name}; keeping published rate")
+        return factor
+    print(f"Expired Ultrafast promotion: {name} 3x -> 6x")
+    return 6
+
+
+def generate(previous, catalog, markdown, provider, now=None):
+    now = now or datetime.now(timezone.utc)
     if provider["id"] != "openai":
         raise ValueError("Unexpected models.dev provider")
     old = previous["openai"]["models"]
@@ -178,6 +196,8 @@ def generate(previous, catalog, markdown, provider):
         ):
             if name in table:
                 multiplier = service_factor(cells, table[name], name, services)
+                if table is ultra:
+                    multiplier = ultrafast_factor(name, multiplier, markdown, now)
                 for service in services:
                     lookup = "priority" if service == "fast" else service
                     factor = next((rule["factor"] for rule in original

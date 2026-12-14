@@ -1,0 +1,49 @@
+name: Sync Codex prices
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+    - cron: '0 8 1 3 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: codex-prices
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - run: python3 sync.py
+      - name: Publish only changed prices
+        run: |
+          git add -- models.json codex.json prices.json api/pricing api/pricing.json api/ratio_config api/ratio_config.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync Codex model prices and API exports'
+          git push origin HEAD:main
+      - name: Rebuild Pages if not published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          target=$(git rev-parse HEAD)
+          endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
+          latest=$(gh api "$endpoint/latest" --jq '.commit + ":" + .status')
+          if [[ "$latest" == "$target:built" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then exit 0; fi
+          gh api --method POST "$endpoint" --silent
+          for attempt in {1..24}; do
+            sleep 5
+            latest=$(gh api "$endpoint/latest" --jq '.commit + ":" + .status')
+            if [[ "$latest" == "$target:built" ]]; then exit 0; fi
+          done
+          echo "::error::Pages did not publish $target"
+          exit 1
