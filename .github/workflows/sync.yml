@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pages: write
+  deployments: read
 
 concurrency:
   group: codex-prices
@@ -37,13 +38,20 @@ jobs:
         run: |
           target=$(git rev-parse HEAD)
           endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
-          latest=$(gh api "$endpoint/latest" --jq '.commit + ":" + .status')
-          if [[ "$latest" == "$target:built" && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then exit 0; fi
-          gh api --method POST "$endpoint" --silent
+          deployments="repos/$GITHUB_REPOSITORY/deployments"
+          requested=false
           for attempt in {1..24}; do
+            deployment=$(gh api "$deployments?environment=github-pages&sha=$target&per_page=1" --jq '.[0].id // empty')
+            state=none
+            if [[ -n "$deployment" ]]; then
+              state=$(gh api "$deployments/$deployment/statuses" --jq '.[0].state // "pending"')
+            fi
+            if [[ "$state" == success ]]; then exit 0; fi
+            if [[ "$requested" == false && "$attempt" -ge 5 && "$state" =~ ^(none|failure|error|inactive)$ ]]; then
+              gh api --method POST "$endpoint" --silent
+              requested=true
+            fi
             sleep 5
-            latest=$(gh api "$endpoint/latest" --jq '.commit + ":" + .status')
-            if [[ "$latest" == "$target:built" ]]; then exit 0; fi
           done
           echo "::error::Pages did not publish $target"
           exit 1
