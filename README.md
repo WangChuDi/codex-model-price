@@ -65,3 +65,7 @@ python sync.py --export-only
 ```
 
 要调整模型倍率，请修改 [`sync.py`](sync.py) 中的 `apply_pro_pricing` 后执行完整刷新。直接修改生成的 JSON 会在下次同步时被覆盖。
+
+## 🙏 致谢
+
+本项目已在 [LINUX DO 社区](https://linux.do/) 发布，感谢社区的支持与反馈。
