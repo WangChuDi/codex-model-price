@@ -5,24 +5,24 @@
     "gpt-6.3-astra": {
       "long_context_above_tokens": 272000,
       "standard": {
-        "input": 8,
-        "output": 40,
+        "input": 5.28,
+        "output": 26.4,
         "cache": {
-          "read": 0.4,
+          "read": 0.264,
           "write": {
-            "30m": 10,
-            "12h": 20
+            "30m": 6.6,
+            "12h": 13.2
           }
         }
       },
       "long_context": {
-        "input": 16,
-        "output": 60,
+        "input": 10.56,
+        "output": 39.6,
         "cache": {
-          "read": 0.8,
+          "read": 0.528,
           "write": {
-            "30m": 20,
-            "12h": 40
+            "30m": 13.2,
+            "12h": 26.4
           }
         }
       },
@@ -34,24 +34,24 @@
     "gpt-6.2-sol": {
       "long_context_above_tokens": 500000,
       "standard": {
-        "input": 2,
-        "output": 10,
-        "cache": {
-          "read": 0.1,
-          "write": {
-            "30m": 2.5,
-            "12h": 5
-          }
-        }
-      },
-      "long_context": {
         "input": 4,
-        "output": 15,
+        "output": 20,
         "cache": {
           "read": 0.2,
           "write": {
             "30m": 5,
             "12h": 10
+          }
+        }
+      },
+      "long_context": {
+        "input": 8,
+        "output": 30,
+        "cache": {
+          "read": 0.4,
+          "write": {
+            "30m": 10,
+            "12h": 20
           }
         }
       },
@@ -64,24 +64,24 @@
     "gpt-6.2-astra": {
       "long_context_above_tokens": 272000,
       "standard": {
-        "input": 8,
-        "output": 40,
-        "cache": {
-          "read": 0.4,
-          "write": {
-            "30m": 10,
-            "12h": 20
-          }
-        }
-      },
-      "long_context": {
         "input": 16,
-        "output": 60,
+        "output": 80,
         "cache": {
           "read": 0.8,
           "write": {
             "30m": 20,
             "12h": 40
+          }
+        }
+      },
+      "long_context": {
+        "input": 32,
+        "output": 120,
+        "cache": {
+          "read": 1.6,
+          "write": {
+            "30m": 40,
+            "12h": 80
           }
         }
       },
@@ -94,24 +94,24 @@
     "gpt-6-astra": {
       "long_context_above_tokens": 272000,
       "standard": {
-        "input": 10,
-        "output": 50,
-        "cache": {
-          "read": 1,
-          "write": {
-            "30m": 12.5,
-            "12h": 25
-          }
-        }
-      },
-      "long_context": {
         "input": 20,
-        "output": 75,
+        "output": 100,
         "cache": {
           "read": 2,
           "write": {
             "30m": 25,
             "12h": 50
+          }
+        }
+      },
+      "long_context": {
+        "input": 40,
+        "output": 150,
+        "cache": {
+          "read": 4,
+          "write": {
+            "30m": 50,
+            "12h": 100
           }
         }
       },
@@ -124,24 +124,24 @@
     "gpt-6.1-sol": {
       "long_context_above_tokens": 500000,
       "standard": {
-        "input": 2,
-        "output": 10,
-        "cache": {
-          "read": 0.1,
-          "write": {
-            "30m": 2.5,
-            "12h": 5
-          }
-        }
-      },
-      "long_context": {
         "input": 4,
-        "output": 15,
+        "output": 20,
         "cache": {
           "read": 0.2,
           "write": {
             "30m": 5,
             "12h": 10
+          }
+        }
+      },
+      "long_context": {
+        "input": 8,
+        "output": 30,
+        "cache": {
+          "read": 0.4,
+          "write": {
+            "30m": 10,
+            "12h": 20
           }
         }
       },
@@ -154,39 +154,10 @@
     "gpt-6.1-terra": {
       "long_context_above_tokens": 500000,
       "standard": {
-        "input": 1,
-        "output": 5,
-        "cache": {
-          "read": 0.05,
-          "write": {
-            "30m": 1.25,
-            "12h": 2.5
-          }
-        }
-      },
-      "long_context": {
-        "input": 2,
-        "output": 7.5,
-        "cache": {
-          "read": 0.1,
-          "write": {
-            "30m": 2.5,
-            "12h": 5
-          }
-        }
-      },
-      "service_tier_multipliers": {
-        "priority": 2,
-        "fast": 2
-      }
-    },
-    "gpt-6-sol": {
-      "long_context_above_tokens": 272000,
-      "standard": {
         "input": 2,
         "output": 10,
         "cache": {
-          "read": 0.2,
+          "read": 0.1,
           "write": {
             "30m": 2.5,
             "12h": 5
@@ -197,7 +168,7 @@
         "input": 4,
         "output": 15,
         "cache": {
-          "read": 0.4,
+          "read": 0.2,
           "write": {
             "30m": 5,
             "12h": 10
@@ -209,27 +180,56 @@
         "fast": 2
       }
     },
-    "gpt-6-luna": {
+    "gpt-6-sol": {
       "long_context_above_tokens": 272000,
       "standard": {
-        "input": 0.1,
-        "output": 0.5,
+        "input": 4,
+        "output": 20,
         "cache": {
-          "read": 0.01,
+          "read": 0.4,
           "write": {
-            "30m": 0.125,
-            "12h": 0.25
+            "30m": 5,
+            "12h": 10
           }
         }
       },
       "long_context": {
+        "input": 8,
+        "output": 30,
+        "cache": {
+          "read": 0.8,
+          "write": {
+            "30m": 10,
+            "12h": 20
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-6-luna": {
+      "long_context_above_tokens": 272000,
+      "standard": {
         "input": 0.2,
-        "output": 0.75,
+        "output": 1,
         "cache": {
           "read": 0.02,
           "write": {
             "30m": 0.25,
             "12h": 0.5
+          }
+        }
+      },
+      "long_context": {
+        "input": 0.4,
+        "output": 1.5,
+        "cache": {
+          "read": 0.04,
+          "write": {
+            "30m": 0.5,
+            "12h": 1
           }
         }
       },

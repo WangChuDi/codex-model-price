@@ -1,6 +1,7 @@
 import json
 import re
 import sys
+from copy import deepcopy
 from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -112,6 +113,30 @@ def service_factor(base, rates, name, services):
     return number(factors.pop())
 
 
+def apply_pro_pricing(name, cost):
+    if not re.match(r"^gpt-6(?:[.-]|$)", name):
+        return
+    factor = Decimal("2")
+    if name == "gpt-6.3-astra":
+        factor *= Decimal("0.33")
+
+    def scaled(amount):
+        return number(Decimal(str(amount)) * factor)
+
+    for modality in ("text", "audio"):
+        for direction in ("input", "output"):
+            rate = cost.get(modality, {}).get(direction)
+            if not rate:
+                continue
+            for tier_price in [rate, *rate.get("overrides", [])]:
+                tier_price["price"] = scaled(tier_price["price"])
+                cache = tier_price.get("cache", {})
+                if "read" in cache:
+                    cache["read"] = scaled(cache["read"])
+                for ttl, price in cache.get("write", {}).items():
+                    cache["write"][ttl] = scaled(price)
+
+
 def generate(previous, catalog, markdown, provider):
     if provider["id"] != "openai":
         raise ValueError("Unexpected models.dev provider")
@@ -141,7 +166,8 @@ def generate(previous, catalog, markdown, provider):
         text = token_prices(cells[:5])
         for direction, value in token_prices(cells[5:]).items():
             text[direction]["overrides"] = [{"when": {"context": {"gt": limit}}, **value}]
-        cost = {**source["cost"], "text": text}
+        cost = deepcopy(source["cost"])
+        cost["text"] = text
         original = cost.get("multipliers", [])
         previous_rules = old.get(name, {}).get("cost", {}).get("multipliers", [])
         previous_services = {rule["when"]["service_tier"]["equals"] for rule in previous_rules}
@@ -164,6 +190,7 @@ def generate(previous, catalog, markdown, provider):
         cost.pop("multipliers", None)
         if factors:
             cost["multipliers"] = factors
+        apply_pro_pricing(name, cost)
         models[name] = {**source, "cost": cost}
     if not models:
         raise ValueError("No priced models")
