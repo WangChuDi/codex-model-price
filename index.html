@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex 价格 API</title>
+<style>
+body{font:17px/1.65 system-ui,sans-serif;color:#172e3b;background:#f6f9fb;max-width:780px;margin:6vh auto;padding:0 5%}
+h1{letter-spacing:-.04em;margin:0}h2{font-size:1.15em;margin-top:2em}
+a{color:#006852;text-underline-offset:4px}p,small{color:#506575}
+code{overflow-wrap:anywhere}dl{background:white;padding:0 1.3em;border:1px solid #dbe5eb;border-radius:12px}
+dt{padding-top:1em;font-weight:600}dd{margin:0;padding:.25em 0 1em;color:#506575}dd+dt{border-top:1px solid #e6eef2}
+</style>
+<main>
+<small>CODEX MODEL PRICE　/　GET · JSON</small>
+<h1>Codex 价格 API</h1>
+<p>公开只读，无需密钥。文本价格按每百万 tokens 的美元金额计。长档按 Codex 默认窗口切换，不代表上游账单。</p>
+<h2>New API 同步</h2>
+<p>基础地址：<code>https://wangchudi.github.io/codex-model-price</code></p>
+<dl>
+<dt><a href="api/pricing.json">/api/pricing.json</a></dt><dd>按模型列出的阶梯表达式。也支持默认路径 <a href="api/pricing">/api/pricing</a>。</dd>
+<dt><a href="api/ratio_config.json">/api/ratio_config.json</a></dt><dd>按模型 ID 映射的计费模式与表达式。兼容 <a href="api/ratio_config">/api/ratio_config</a> 和 <a href="codex.json">/codex.json</a>。</dd>
+</dl>
+<h2>其他程序</h2>
+<dl>
+<dt><a href="prices.json">/prices.json</a></dt><dd>简明文本价格、缓存、长档阈值及服务倍率。示例：<code>models["gpt-6.2-sol"].standard.input</code></dd>
+<dt><a href="models.json">/models.json</a></dt><dd>models.dev V2 格式，含模型能力与详细价格。</dd>
+</dl>
+<p>价格为仓库快照。使用 <code>python sync.py</code> 刷新数据，或用 <code>python sync.py --export-only</code> 从 models.json 重新导出。</p>
+<a href="https://github.com/WangChuDi/codex-model-price">查看 GitHub 仓库</a>
+</main>
+</html>

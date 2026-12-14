@@ -1,0 +1,350 @@
+{
+  "currency": "USD",
+  "unit": "1M tokens",
+  "models": {
+    "gpt-6.3-astra": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 8,
+        "output": 40,
+        "cache": {
+          "read": 0.4,
+          "write": {
+            "30m": 10,
+            "12h": 20
+          }
+        }
+      },
+      "long_context": {
+        "input": 16,
+        "output": 60,
+        "cache": {
+          "read": 0.8,
+          "write": {
+            "30m": 20,
+            "12h": 40
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-6.2-sol": {
+      "long_context_above_tokens": 500000,
+      "standard": {
+        "input": 2,
+        "output": 10,
+        "cache": {
+          "read": 0.1,
+          "write": {
+            "30m": 2.5,
+            "12h": 5
+          }
+        }
+      },
+      "long_context": {
+        "input": 4,
+        "output": 15,
+        "cache": {
+          "read": 0.2,
+          "write": {
+            "30m": 5,
+            "12h": 10
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2,
+        "ultrafast": 3
+      }
+    },
+    "gpt-6.2-astra": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 8,
+        "output": 40,
+        "cache": {
+          "read": 0.4,
+          "write": {
+            "30m": 10,
+            "12h": 20
+          }
+        }
+      },
+      "long_context": {
+        "input": 16,
+        "output": 60,
+        "cache": {
+          "read": 0.8,
+          "write": {
+            "30m": 20,
+            "12h": 40
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2,
+        "ultrafast": 3
+      }
+    },
+    "gpt-6-astra": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 10,
+        "output": 50,
+        "cache": {
+          "read": 1,
+          "write": {
+            "30m": 12.5,
+            "12h": 25
+          }
+        }
+      },
+      "long_context": {
+        "input": 20,
+        "output": 75,
+        "cache": {
+          "read": 2,
+          "write": {
+            "30m": 25,
+            "12h": 50
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2,
+        "ultrafast": 6
+      }
+    },
+    "gpt-6.1-sol": {
+      "long_context_above_tokens": 500000,
+      "standard": {
+        "input": 2,
+        "output": 10,
+        "cache": {
+          "read": 0.1,
+          "write": {
+            "30m": 2.5,
+            "12h": 5
+          }
+        }
+      },
+      "long_context": {
+        "input": 4,
+        "output": 15,
+        "cache": {
+          "read": 0.2,
+          "write": {
+            "30m": 5,
+            "12h": 10
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2,
+        "ultrafast": 6
+      }
+    },
+    "gpt-6.1-terra": {
+      "long_context_above_tokens": 500000,
+      "standard": {
+        "input": 1,
+        "output": 5,
+        "cache": {
+          "read": 0.05,
+          "write": {
+            "30m": 1.25,
+            "12h": 2.5
+          }
+        }
+      },
+      "long_context": {
+        "input": 2,
+        "output": 7.5,
+        "cache": {
+          "read": 0.1,
+          "write": {
+            "30m": 2.5,
+            "12h": 5
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-6-sol": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 2,
+        "output": 10,
+        "cache": {
+          "read": 0.2,
+          "write": {
+            "30m": 2.5,
+            "12h": 5
+          }
+        }
+      },
+      "long_context": {
+        "input": 4,
+        "output": 15,
+        "cache": {
+          "read": 0.4,
+          "write": {
+            "30m": 5,
+            "12h": 10
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-6-luna": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 0.1,
+        "output": 0.5,
+        "cache": {
+          "read": 0.01,
+          "write": {
+            "30m": 0.125,
+            "12h": 0.25
+          }
+        }
+      },
+      "long_context": {
+        "input": 0.2,
+        "output": 0.75,
+        "cache": {
+          "read": 0.02,
+          "write": {
+            "30m": 0.25,
+            "12h": 0.5
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-5.6-sol": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 5,
+        "output": 30,
+        "cache": {
+          "read": 0.5,
+          "write": {
+            "30m": 6.25,
+            "12h": 12.5
+          }
+        }
+      },
+      "long_context": {
+        "input": 10,
+        "output": 45,
+        "cache": {
+          "read": 1,
+          "write": {
+            "30m": 12.5,
+            "12h": 25
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-5.6-terra": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 2,
+        "output": 12,
+        "cache": {
+          "read": 0.2,
+          "write": {
+            "30m": 2.5,
+            "12h": 5
+          }
+        }
+      },
+      "long_context": {
+        "input": 4,
+        "output": 18,
+        "cache": {
+          "read": 0.4,
+          "write": {
+            "30m": 5,
+            "12h": 10
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-5.6-luna": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 0.2,
+        "output": 1.2,
+        "cache": {
+          "read": 0.02,
+          "write": {
+            "30m": 0.25,
+            "12h": 0.5
+          }
+        }
+      },
+      "long_context": {
+        "input": 0.4,
+        "output": 1.8,
+        "cache": {
+          "read": 0.04,
+          "write": {
+            "30m": 0.5,
+            "12h": 1
+          }
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2,
+        "fast": 2
+      }
+    },
+    "gpt-5.5": {
+      "long_context_above_tokens": 272000,
+      "standard": {
+        "input": 5,
+        "output": 30,
+        "cache": {
+          "read": 0.5
+        }
+      },
+      "long_context": {
+        "input": 10,
+        "output": 45,
+        "cache": {
+          "read": 1
+        }
+      },
+      "service_tier_multipliers": {
+        "priority": 2.5,
+        "fast": 2.5
+      }
+    }
+  }
+}

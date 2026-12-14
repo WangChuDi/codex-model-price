@@ -1,5 +1,6 @@
 import json
 import re
+import sys
 from decimal import Decimal
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -205,10 +206,43 @@ def new_api(document):
     return {"success": True, "data": {"billing_mode": modes, "billing_expr": expressions}}
 
 
-if __name__ == "__main__":
-    current = json.loads(MODELS.read_text(encoding="utf-8")) if MODELS.exists() else {"openai": {"models": {}}}
-    candidate = generate(current, json.loads(fetch(CATALOG)), fetch(PRICING), json.loads(fetch(PROVIDER)))
-    for path, data in ((MODELS, candidate), (TARGET, new_api(candidate))):
+def export(document):
+    ratios = new_api(document)
+    pricing = {"success": True, "data": [
+        {"model_name": name, "quota_type": 0, "billing_mode": "tiered_expr", "billing_expr": expression}
+        for name, expression in ratios["data"]["billing_expr"].items()
+    ]}
+    prices = {"currency": "USD", "unit": "1M tokens", "models": {}}
+    for name, model in document["openai"]["models"].items():
+        cost = model["cost"]
+        prompt, completion = cost["text"]["input"], cost["text"]["output"]
+        long_input, = prompt["overrides"]
+        long_output, = completion["overrides"]
+        prices["models"][name] = {
+            "long_context_above_tokens": long_input["when"]["context"]["gt"],
+            "standard": {"input": prompt["price"], "output": completion["price"], "cache": prompt["cache"]},
+            "long_context": {"input": long_input["price"], "output": long_output["price"], "cache": long_input["cache"]},
+            "service_tier_multipliers": {
+                rule["when"]["service_tier"]["equals"]: rule["factor"]["text"]
+                for rule in cost.get("multipliers", [])
+            },
+        }
+    outputs = {MODELS: document, TARGET: ratios, MODELS.parent / "prices.json": prices}
+    for endpoint, data in (("pricing", pricing), ("ratio_config", ratios)):
+        for suffix in ("", ".json"):
+            outputs[MODELS.parent / "api" / (endpoint + suffix)] = data
+    for path, data in outputs.items():
+        path.parent.mkdir(exist_ok=True)
         content = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
         if not path.exists() or path.read_text(encoding="utf-8") != content:
             path.write_text(content, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    current = json.loads(MODELS.read_text(encoding="utf-8")) if MODELS.exists() else {"openai": {"models": {}}}
+    if sys.argv[1:] == ["--export-only"] and MODELS.exists():
+        export(current)
+    elif len(sys.argv) == 1:
+        export(generate(current, json.loads(fetch(CATALOG)), fetch(PRICING), json.loads(fetch(PROVIDER))))
+    else:
+        raise SystemExit("Usage: python sync.py [--export-only] (requires models.json)")
