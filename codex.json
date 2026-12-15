@@ -16,7 +16,7 @@
       "gpt-5.5": "tiered_expr"
     },
     "billing_expr": {
-      "gpt-6.3-astra": "(len <= 272000 ? tier(\"standard\", p * 5.28 + c * 26.4 + cr * 0.264 + cc * 6.6 + cc12h * 13.2) : tier(\"long_context\", p * 10.56 + c * 39.6 + cr * 0.528 + cc * 13.2 + cc12h * 26.4)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1)",
+      "gpt-6.3-astra": "(len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1)",
       "gpt-6.2-sol": "(len <= 500000 ? tier(\"standard\", p * 4 + c * 20 + cr * 0.2 + cc * 5 + cc12h * 10) : tier(\"long_context\", p * 8 + c * 30 + cr * 0.4 + cc * 10 + cc12h * 20)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1) * (param(\"service_tier\") == \"ultrafast\" ? 3 : 1)",
       "gpt-6.2-astra": "(len <= 272000 ? tier(\"standard\", p * 16 + c * 80 + cr * 0.8 + cc * 20 + cc12h * 40) : tier(\"long_context\", p * 32 + c * 120 + cr * 1.6 + cc * 40 + cc12h * 80)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1) * (param(\"service_tier\") == \"ultrafast\" ? 3 : 1)",
       "gpt-6-astra": "(len <= 272000 ? tier(\"standard\", p * 20 + c * 100 + cr * 2 + cc * 25 + cc12h * 50) : tier(\"long_context\", p * 40 + c * 150 + cr * 4 + cc * 50 + cc12h * 100)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1) * (param(\"service_tier\") == \"ultrafast\" ? 6 : 1)",

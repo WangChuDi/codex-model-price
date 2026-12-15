@@ -119,7 +119,7 @@ def apply_pro_pricing(name, cost):
         return
     factor = Decimal("2")
     if name == "gpt-6.3-astra":
-        factor *= Decimal("0.33")
+        factor *= Decimal("0.5")
 
     def scaled(amount):
         return number(Decimal(str(amount)) * factor)

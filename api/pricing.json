@@ -5,7 +5,7 @@
       "model_name": "gpt-6.3-astra",
       "quota_type": 0,
       "billing_mode": "tiered_expr",
-      "billing_expr": "(len <= 272000 ? tier(\"standard\", p * 5.28 + c * 26.4 + cr * 0.264 + cc * 6.6 + cc12h * 13.2) : tier(\"long_context\", p * 10.56 + c * 39.6 + cr * 0.528 + cc * 13.2 + cc12h * 26.4)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1)"
+      "billing_expr": "(len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)) * (param(\"service_tier\") == \"priority\" ? 2 : 1) * (param(\"service_tier\") == \"fast\" ? 2 : 1)"
     },
     {
       "model_name": "gpt-6.2-sol",

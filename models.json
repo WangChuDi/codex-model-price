@@ -85,12 +85,12 @@
         "cost": {
           "text": {
             "input": {
-              "price": 5.28,
+              "price": 8,
               "cache": {
-                "read": 0.264,
+                "read": 0.4,
                 "write": {
-                  "30m": 6.6,
-                  "12h": 13.2
+                  "30m": 10,
+                  "12h": 20
                 }
               },
               "overrides": [
@@ -100,19 +100,19 @@
                       "gt": 272000
                     }
                   },
-                  "price": 10.56,
+                  "price": 16,
                   "cache": {
-                    "read": 0.528,
+                    "read": 0.8,
                     "write": {
-                      "30m": 13.2,
-                      "12h": 26.4
+                      "30m": 20,
+                      "12h": 40
                     }
                   }
                 }
               ]
             },
             "output": {
-              "price": 26.4,
+              "price": 40,
               "overrides": [
                 {
                   "when": {
@@ -120,16 +120,16 @@
                       "gt": 272000
                     }
                   },
-                  "price": 39.6
+                  "price": 60
                 }
               ]
             }
           },
           "audio": {
             "input": {
-              "price": 5.28,
+              "price": 8,
               "cache": {
-                "read": 0.264
+                "read": 0.4
               }
             }
           },

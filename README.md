@@ -40,7 +40,7 @@ curl -fsSL https://wangchudi.github.io/codex-model-price/prices.json \
 | --- | ---: | ---: | ---: |
 | GPT-5 系列 | 1× | — | 1× |
 | GPT-6 系列（下列例外除外） | 2× | — | 2× |
-| GPT-6.3 Astra | 2× | 0.33× | **0.66×** |
+| GPT-6.3 Astra | 2× | 0.5× | **1×** |
 
 - **单价**：模型倍率适用于文本和音频的输入、输出、缓存读写，包括长上下文档。搜索工具费不变。
 - **上下文**：以 Codex 模型目录的默认 `context_window` 为阈值，不使用最大窗口。长度等于阈值时仍用 `standard`，超过才切换到 `long_context`。
